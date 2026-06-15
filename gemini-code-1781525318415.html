@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe & Variety | متجر V&V الإلكتروني حقيقي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0b0b; 
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* شريط العروض السفلي أو العلوي */
+        .promo-bar {
+            background-color: #39ff14; 
+            color: #000000;
+            text-align: center;
+            padding: 10px 0;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 2px 10px rgba(57, 255, 20, 0.3);
+        }
+
+        /* رأس الموقع */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #121212;
+            border-bottom: 1px solid #1f1f1f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: #39ff14;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-right: 30px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        nav a:hover, nav a.active {
+            color: #39ff14;
+        }
+
+        .nav-icons {
+            font-size: 22px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #cart-count {
+            background-color: #ff3333;
+            color: white;
+            font-size: 12px;
+            padding: 2px 7px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            left: -15px;
+        }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            height: 50vh;
+            background: linear-gradient(rgba(11, 11, 11, 0.7), #0b0b0b), 
+                        url('https://images.unsplash.com/photo-1483721310020-03333e577078?q=80&w=1600') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        /* المنتجات */
+        .products-container {
+            padding: 40px 8%;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: #121212;
+            border: 1px solid #1f1f1f;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #39ff14;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #39ff14;
+            margin-bottom: 15px;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid #39ff14;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #39ff14;
+            color: #000000;
+        }
+
+        /* نافذة الطلب */
+        .alert-box {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #121212;
+            border: 2px solid #39ff14;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+        }
+
+        footer {
+            background-color: #121212;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #777777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="promo-bar">🔥 أهلاً بك في متجرك المباشر الجديد على الإنترنت! الشحن سريع لجميع المدن</div>
+
+    <header>
+        <a href="#" class="logo">V&V</a>
+        <nav>
+            <a href="#" class="active">الرئيسية</a>
+            <a href="#">الملابس</a>
+            <a href="#">الأحذية</a>
+        </nav>
+        <div class="nav-icons" onclick="showCart()">
+            <span>🛒</span><span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>متجرك الخيالي أصبح حقيقياً!</h1>
+        <p>تصفح الملابس الرياضية والعصرية واشترِ مباشرة الآن.</p>
+    </section>
+
+    <section class="products-container">
+        <h2 class="section-title">المنتجات المتوفرة</h2>
+        <div class="grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=500" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">هودي رياضي نيون</h3>
+                    <div class="product-price">249 درهم</div>
+                    <button class="btn-add-cart" onclick="buyItem('هودي رياضي نيون', 249)">🛒 أضف للسلة</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=500" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">حذاء سنيكرز عصري</h3>
+                    <div class="product-price">450 درهم</div>
+                    <button class="btn-add-cart" onclick="buyItem('حذاء سنيكرز عصري', 450)">🛒 أضف للسلة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cart-alert" class="alert-box">
+        <h4 style="color:#39ff14; margin-bottom:10px;">🛒 سلة التسوق الخاصة بك</h4>
+        <p id="alert-text"></p>
+        <button onclick="orderNow()" style="width:100%; background:#39ff14; color:#000; border:none; padding:8px; margin-top:10px; font-weight:bold; cursor:pointer; border-radius:5px;">إرسال الطلب عبر واتساب 💬</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 متجر Vibe & Variety. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        let count = 0;
+        let total = 0;
+        let currentProduct = "";
+
+        function buyItem(name, price) {
+            count++;
+            total += price;
+            currentProduct = name;
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('alert-text').innerText = `قمت باختيار: ${name}\nالمجموع: ${total} درهم`;
+            document.getElementById('cart-alert').style.display = 'block';
+        }
+
+        function showCart() {
+            if(count === 0) alert("السلة فارغة!");
+            else document.getElementById('cart-alert').style.display = 'block';
+        }
+
+        function orderNow() {
+            // كود ذكي: يفتح واتساب مباشرة ويرسل لك اسم المنتج الذي أراد الزبون شراءه!
+            let message = `مرحباً، أريد شراء منتج: ${currentProduct} بسعر ${total} درهم من موقعكم.`;
+            let whatsappUrl = `https://wa.me/212600000000?text=${encodeURIComponent(message)}`; 
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
